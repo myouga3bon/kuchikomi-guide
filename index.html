@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-
 <title>口コミ投稿のお願いと方法</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,18 +60,19 @@ a { color: var(--accent); }
 .logo-sign {
   display: inline-flex; align-items: center; gap: 10px;
   background: #fff1dc; border: 2px solid #ffc773; border-radius: 16px; padding: 8px 14px;
+  max-width: 100%;
 }
 .logo-tiles { display: inline-flex; gap: 3px; }
 .logo-tiles span {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 1.7em; height: 1.7em; font-size: 24px; font-weight: 900; color: #231815; line-height: 1;
+  width: 1.7em; height: 1.7em; font-size: min(24px, 6.2vw); font-weight: 900; color: #231815; line-height: 1;
   font-family: "Zen Maru Gothic", "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 .logo-tiles .t1 { background: #bbdcf4; }
 .logo-tiles .t2 { background: #f9c159; }
 .logo-tiles .t3 { background: #c4d710; }
 .logo-tiles .t4 { background: #f4abaf; }
-.logo-name { font-size: 29px; font-weight: 900; color: #1daacf; letter-spacing: .04em; white-space: nowrap; font-family: "Zen Maru Gothic", "Hiragino Sans", "Yu Gothic", sans-serif; }
+.logo-name { font-size: min(29px, 7.5vw); font-weight: 900; color: #1daacf; letter-spacing: .04em; white-space: nowrap; font-family: "Zen Maru Gothic", "Hiragino Sans", "Yu Gothic", sans-serif; }
 @media (min-width: 560px) { .logo-tiles span { font-size: 30px; } .logo-name { font-size: 36px; } }
 
 /* nav */
@@ -94,8 +92,8 @@ a { color: var(--accent); }
 /* head */
 .head { padding-block: 28px 8px; display: grid; gap: 10px; }
 .kicker { font-size: 14px; color: var(--muted); font-weight: 500; letter-spacing: .06em; }
-h1 { font-size: 30px; font-weight: 900; }
-.h1p { display: inline-block; white-space: nowrap; }
+h1 { font-size: min(34px, 5.4vw); font-weight: 900; white-space: nowrap; letter-spacing: 0; }
+.cl { display: inline-block; }
 .ask p { text-wrap: balance; }
 .lead { color: var(--muted); font-size: 16px; }
 .ask { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 8px; font-size: 16px; line-height: 1.85; }
@@ -237,7 +235,6 @@ details p { padding-bottom: 14px; font-size: 16px; line-height: 1.8; color: var(
 
 footer .school-unused { margin-top: 12px; font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .08em; }
 footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--muted); line-height: 1.8; }
-@media (min-width: 560px) { h1 { font-size: 36px; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
@@ -261,17 +258,17 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
 
 <main class="wrap">
   <header class="head">
-    <h1><span class="h1p">★　Google口コミの</span><span class="h1p">お願いと方法　★</span></h1>
+    <h1>★　Google口コミのお願いと方法</h1>
     <div class="ask">
-      <p class="sky">口コミにご協力いただけましたら、大変ありがたいです。</p>
-      <p class="sky">今後のはげみと参考にさせていただきます。</p>
-      <p class="sky">ご無理のない範囲でよろしくお願い申し上げます。</p>
+      <p class="sky"><span class="cl">口コミにご協力いただけましたら、</span><span class="cl">大変ありがたいです。</span></p>
+      <p class="sky"><span class="cl">今後のはげみと参考に</span><span class="cl">させていただきます。</span></p>
+      <p class="sky"><span class="cl">ご無理のない範囲で</span><span class="cl">よろしくお願い申し上げます。</span></p>
     </div>
   </header>
 
   <button type="button" class="privbtn" id="privbtn" aria-expanded="false" aria-controls="privacy">
     <em>最初にお読みください</em>
-    <strong>Googleアカウントの個人情報が気になるみなさま</strong>
+    <strong><span class="cl">Googleアカウントの個人情報が</span><span class="cl">気になるみなさま</span></strong>
     <span id="privstate">こちらを押してください</span>
   </button>
 
@@ -279,15 +276,15 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
   <section class="panel" id="privacy" hidden>
     <h2 class="ptitle">登録に必要な情報・不要な情報</h2>
     <ul class="mini">
-      <li><span class="pill need">必要</span><span><b>名前</b><span class="ast"><span class="sky">ニックネームでだいじょうぶです</span>。口コミに表示されます。</span></span></li>
-      <li><span class="pill need">必要</span><span><b>生年月日</b><span class="ast">他の人には見えません。</span></span></li>
-      <li><span class="pill need">必要</span><span><b>性別</b><span class="ast">「回答しない」を選べます。</span></span></li>
-      <li><span class="pill need">必要</span><span><b>Gmailアドレス</b><span class="ast"><span class="sky">新しく作ればだいじょうぶです</span>。他の人には見えません。</span></span></li>
-      <li><span class="pill need">必要</span><span><b>パスワード</b><span class="ast">ご自身だけがわかればOK。</span></span></li>
-      <li><span class="pill maybe">出たとき</span><span><b>電話番号</b><span class="safe"><span class="lab">電話番号について</span>登録時の本人確認のみで使用します。AIなどによるウソの書き込みではないことの証明のためです。</span><span class="ast">教室や口コミを読む人には伝わりません。</span></span></li>
-      <li><span class="pill no">不要</span><span>住所／支払い情報（カード等）／身分証・マイナンバー／プロフィール写真／再設定用メール</span></li>
+      <li><span class="pill need">必要</span><span><b>名前</b><span class="ast"><span class="sky cl">ニックネームでだいじょうぶです。</span><span class="cl">口コミに表示されます。</span></span></span></li>
+      <li><span class="pill need">必要</span><span><b>生年月日</b><span class="ast"><span class="cl">他の人には見えません。</span></span></span></li>
+      <li><span class="pill need">必要</span><span><b>性別</b><span class="ast"><span class="cl">「回答しない」を選べます。</span></span></span></li>
+      <li><span class="pill need">必要</span><span><b>Gmailアドレス</b><span class="ast"><span class="sky cl">新しく作ればだいじょうぶです。</span><span class="cl">他の人には見えません。</span></span></span></li>
+      <li><span class="pill need">必要</span><span><b>パスワード</b><span class="ast"><span class="cl">ご自身だけがわかればOK。</span></span></span></li>
+      <li><span class="pill maybe">出たとき</span><span><b>電話番号</b><span class="safe"><span class="lab">電話番号について</span><span class="cl">登録時の本人確認のみで</span><span class="cl">使用します。</span> <span class="cl">AIなどによるウソの</span><span class="cl">書き込みではないことの</span><span class="cl">証明のためです。</span></span><span class="ast"><span class="cl">教室や口コミを読む人には</span><span class="cl">伝わりません。</span></span></span></li>
+      <li><span class="pill no">不要</span><span><span class="cl">住所／支払い情報（カード等）／</span><span class="cl">身分証・マイナンバー／</span><span class="cl">プロフィール写真／</span><span class="cl">再設定用メール</span></span></li>
     </ul>
-    <p class="ast">口コミを読む人に見えるのは、名前と口コミの内容だけです。お子さまのフルネームや学校名は書かなくて大丈夫です。</p>
+    <p class="ast"><span class="cl">口コミを読む人に見えるのは、</span><span class="cl">名前と口コミの内容だけです。</span><span class="cl">お子さまのフルネームや</span><span class="cl">学校名は書かなくて大丈夫です。</span></p>
     <button type="button" class="closebtn" id="privclose">とじる</button>
   </section>
 
@@ -297,15 +294,15 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
     <button type="button" class="ca" id="chooseA" aria-pressed="false" aria-controls="a">
       <span class="letter">A</span>
       <span>
-        <strong>Googleアカウントを<br>持っていない・わからない</strong>
-        <small>アカウントを作ってから、口コミを書きます</small>
+        <strong><span class="cl">Googleアカウントを</span><br><span class="cl">持っていない・</span><span class="cl">わからない</span></strong>
+        <small><span class="cl">アカウントを作ってから、</span><span class="cl">口コミを書きます</span></small>
       </span>
       <span class="arrow" aria-hidden="true">›</span>
     </button>
     <button type="button" class="cb" id="chooseB" aria-pressed="false" aria-controls="b">
       <span class="letter">B</span>
       <span>
-        <strong>Googleアカウントを<br>持っている</strong>
+        <strong><span class="cl">Googleアカウントを</span><br><span class="cl">持っている</span></strong>
         <small>そのまま口コミを書きます</small>
       </span>
       <span class="arrow" aria-hidden="true">›</span>
@@ -336,7 +333,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
         <div class="body">
           <h3>名前・生年月日・性別を入力する</h3>
           <p>姓と名を入れ、生年月日と性別を選んで、<span class="btn">次へ</span> を押します。</p>
-          <p class="ast"><span class="sky">ニックネームでだいじょうぶです</span>。本名にする必要はありません。この名前は、口コミを読む人に見えます。</p>
+          <p class="ast"><span class="sky">ニックネームでだいじょうぶです。</span>本名にする必要はありません。この名前は、口コミを読む人に見えます。</p>
           <p class="ast">生年月日と性別は、他の人には表示されません。性別は「回答しない」を選べます。</p>
           <p class="note">お子さまは、保護者の方のアカウントでの投稿をお願いします。</p>
         </div>
@@ -350,7 +347,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
             <li>自分で決めたいとき：<span class="btn">自分のGmailアドレスを作成</span> を選び、半角の英数字で入力します。</li>
             <li>すでに使っているメールがあるとき：<span class="btn">代わりに現在のメールアドレスを使用</span> を選びます。</li>
           </ul>
-          <p class="ast"><span class="sky">新しく作ればだいじょうぶです</span>。名前と同じにしなくて構いません。メールアドレスは、口コミを読む人には見えません。</p>
+          <p class="ast"><span class="sky">新しく作ればだいじょうぶです。</span>名前と同じにしなくて構いません。メールアドレスは、口コミを読む人には見えません。</p>
         </div>
       </li>
       <li class="step" id="a4">
@@ -366,7 +363,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
         <div class="body">
           <h3>電話番号の画面が出たとき</h3>
           <p>電話番号の入力画面が出たら、スマホの番号を入れます。SMSで届く6桁の数字を入力して <span class="btn">確認</span> を押します。</p>
-          <p class="safe"><span class="lab">電話番号について</span>登録時の本人確認のみで使用します。AIなどによるウソの書き込みではないことの証明のためです。</p>
+          <p class="safe"><span class="lab">電話番号について</span><span class="cl">登録時の本人確認のみで</span><span class="cl">使用します。</span> <span class="cl">AIなどによるウソの</span><span class="cl">書き込みではないことの</span><span class="cl">証明のためです。</span></p>
           <p class="ast">教室や口コミを読む人には伝わりません。「ほかのサービスでも使う」という案内が出たら、<span class="btn">スキップ</span> を選びます。この画面が出なければ、入力は不要です。</p>
           <p class="note">「再設定用のメールアドレス」の画面は、<span class="btn">スキップ</span> を押して進んで大丈夫です。</p>
         </div>
@@ -508,6 +505,41 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
   }
   pb.addEventListener('click', function () { setPanel(pp.hidden); });
   pc.addEventListener('click', function () { setPanel(false); });
+})();
+
+/* 日本語の文節で改行させる（語の途中で切れないようにする） */
+(function () {
+  if (!window.Intl || !Intl.Segmenter) return;
+  var seg = new Intl.Segmenter('ja', { granularity: 'word' });
+  var hira = /^[\u3041-\u309F]+$/, punct = /^[、。，．）」』！？：・]+$/;
+  function chunks(t) {
+    var out = [], pend = '';
+    var kata = /^[\u30A0-\u30FFA-Za-z0-9ー]/, endnk = /[\u30A0-\u30FFA-Za-z0-9\u4E00-\u9FFFー]$/, kanji1 = /^[\u4E00-\u9FFF]$/;
+    Array.from(seg.segment(t)).forEach(function (x) {
+      var w = pend + x.segment; pend = '';
+      var last = out.length - 1;
+      if (/^[「『（]$/.test(w)) { pend = w; return; }
+      if (last >= 0 && !/\s$/.test(out[last]) && !/^\s/.test(w) && (punct.test(w) || (hira.test(w) && w.length <= 3) || (kata.test(w) && endnk.test(out[last])) || (kanji1.test(w) && endnk.test(out[last])))) out[last] += w;
+      else out.push(w);
+    });
+    if (pend) out.push(pend);
+    return out;
+  }
+  var root = document.querySelector('main') || document.body;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+  while ((n = w.nextNode())) {
+    var el = n.parentElement;
+    if (!n.nodeValue.trim() || el.closest('.cl, h1, script, style, .letter, .num, .ca, .cb')) continue;
+    nodes.push(n);
+  }
+  nodes.forEach(function (n) {
+    var f = document.createDocumentFragment();
+    chunks(n.nodeValue).forEach(function (c) {
+      if (/^\s+$/.test(c)) { f.appendChild(document.createTextNode(c)); return; }
+      var sp = document.createElement('span'); sp.className = 'cl'; sp.textContent = c; f.appendChild(sp);
+    });
+    n.parentNode.replaceChild(f, n);
+  });
 })();
 </script>
 </body>
