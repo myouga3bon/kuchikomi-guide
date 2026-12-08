@@ -422,8 +422,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
   <div class="qa">
   <h2 class="qa-title">Q＆A</h2>
   <button type="button" class="morebtn" id="tipsbtn" aria-expanded="false" aria-controls="tips">
-    <strong>①書き方のヒントはコチラ</strong>
-    <span>何を書けばいいか迷ったときは、こちらを押してください</span>
+    <strong>①書き方のヒント　　はコチラ</strong>
   </button>
   <section class="part sub" id="tips" hidden>
     <p class="lead" style="margin-bottom:12px">次の中から、思いついたものを1つ2つ書くだけで十分です。ありのままの感想をお願いします。</p>
@@ -436,8 +435,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
   </section>
 
   <button type="button" class="morebtn" id="legalbtn" aria-expanded="false" aria-controls="legalguide">
-    <strong>②法律的にだいじょうぶ？はコチラ</strong>
-    <span id="legalstate">こちらを押してください</span>
+    <strong>②法律的にだいじょうぶ？　　はコチラ</strong>
   </button>
   <section class="hideguide" id="legalguide" hidden>
     <h3 class="hg-title">口コミのお願いと、法律・ルール</h3>
@@ -446,8 +444,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
   </section>
 
   <button type="button" class="morebtn" id="hidebtn" aria-expanded="false" aria-controls="hideguide">
-    <strong>③自分の他の口コミを見えないようにする設定方法はコチラ</strong>
-    <span id="hidestate">こちらを押してください</span>
+    <strong>③自分の他の口コミを見えないようにする設定方法　　はコチラ</strong>
   </button>
   <section class="hideguide" id="hideguide" hidden>
     <h3 class="hg-title">「制限付きプロフィール」にする</h3>
@@ -477,8 +474,7 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
   </section>
 
   <button type="button" class="morebtn" id="faqbtn" aria-expanded="false" aria-controls="faq">
-    <strong>④そのほか困ったときはコチラ</strong>
-    <span>よくある質問は、こちらを押してください</span>
+    <strong>④そのほか困ったとき　　はコチラ</strong>
   </button>
   <section class="part sub" id="faq" hidden>
     <div class="faq">
@@ -559,13 +555,12 @@ footer { margin-top: 40px; text-align: center; font-size: 14px; color: var(--mut
 
 (function () {
   [['hidebtn','hideguide','hidestate'],['legalbtn','legalguide','legalstate']].forEach(function (ids) {
-    var b = document.getElementById(ids[0]), g = document.getElementById(ids[1]), s = document.getElementById(ids[2]);
+    var b = document.getElementById(ids[0]), g = document.getElementById(ids[1]);
     if (!b) return;
     b.addEventListener('click', function () {
       var open = g.hidden;
       g.hidden = !open;
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      s.textContent = open ? 'とじるには、もう一度押してください' : 'こちらを押してください';
       if (open) { g.scrollIntoView({ block: 'start' }); }
     });
   });
